@@ -1,64 +1,47 @@
-SOFT COMPUTING TECHNIQUES - PRACTICAL CODE GUIDE (Semester I)
-==============================================================
-How to run:  python <file_name>.py     (Python 3)
-Every file has the packages to install at the TOP and a short
-"ABOUT THE CODE" description at the BOTTOM.
 
-Files in sequence
------------------
-Practical 1
+ 1
  1a  01a_linear_neural_network.py          - Simple linear neural network (input: x, w, b)
  1b  01b_net_input_calculation.py          - Net input of neuron (input: n, inputs, weights)
  1b  01b_problem_net_input_with_bias.py    - Problem statement: net input with bias
 
-Practical 2
+ 2
  2a  02a_and_not_mcculloch_pitts.py        - AND/NOT using McCulloch-Pitts neuron
  2b  02b_xor_mcculloch_pitts.py            - XOR using McCulloch-Pitts net
 
-Practical 3
+ 3
  3a  03a_hebb_rule.py                      - Hebb's rule
  3b  03b_delta_rule.py                     - Delta rule (input: x, weights, desired, rate)
 
-Practical 4
+ 4
  4a  04a_back_propagation.py               - Back Propagation algorithm
  4b  04b_error_back_propagation.py         - Error Back Propagation (EBPA)
 
-Practical 5
+ 5
  5a  hop.h                                 - Header file for the Hopfield C++ program
  5a  05a_hopfield_network.cpp              - Hopfield network (C++; g++ 05a_hopfield_network.cpp)
  5b  05b_radial_basis_function.py          - Radial Basis Function network
 
-Practical 6
+ 6
  6a  06a_self_organizing_map.py            - Kohonen Self Organizing Map
  6b  (Adaptive Resonance Theory is listed in the index but no code is given in the manual)
 
-Practical 7
+ 7
  7a  07a_line_separation.py                - Linear separation
  7b  07b_hopfield_associative_memory.py    - Hopfield network for associative memory
 
-Practical 8
+ 8
  8a  08a_membership_in_not_in.py           - Membership operators (in, not in)
  8b  08b_identity_is_is_not.py             - Identity operators (is, is not)
 
-Practical 9
+ 9
  9a  09a_fuzzy_ratios.py                   - Ratios using fuzzy logic (fuzzywuzzy)
  9b  09b_fuzzy_tipping_problem.py          - Tipping problem using fuzzy logic
 
-Practical 10
+ 10
  10a 10a_simple_genetic_algorithm.py       - Simple genetic algorithm
  10b 10b_city_fitness_genetic_algorithm.py - City and Fitness classes (TSP genetic algorithm)
 
-Install everything at once
---------------------------
+
+
 pip install numpy scipy matplotlib pandas minisom neurodynex3 fuzzywuzzy python-Levenshtein networkx scikit-fuzzy
 
-Small fixes made to the manual code (only where it would not run as written)
-----------------------------------------------------------------------------
-- Indentation restored in every file (the PDF text had lost it).
-- 02b : values re-entered after a failed attempt are now converted with int().
-- 05a : old Turbo C++ (iostream.h, void main) changed to modern C++ (iostream, int main).
-- 05b : "from scipy import *" changed to "from numpy import *".
-- 07b : "%matplotlib inline" removed and plt.show() added.
-- 09b : "print tipping.output['tip']" changed to print(...); plt.show() added.
-- 08a : the manual repeats the same program twice; it is given once.
-- 04b : last two print lines show b10 / b20 exactly as in the manual.
