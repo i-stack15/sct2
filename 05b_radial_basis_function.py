@@ -1,126 +1,108 @@
 
 import numpy as np
-import math
+from scipy.linalg import norm, pinv
+import matplotlib.pyplot as plt
 
-np.set_printoptions(precision=4, suppress=True)
 
-v1 = np.array([0.6, 0.3])
-v2 = np.array([-0.1, 0.4])
-w = np.array([-0.2, 0.4, 0.1])
+class RBF:
 
-b1 = 0.3
-b2 = 0.5
+    def __init__(self, indim, numCenters, outdim):
+        self.indim = indim
+        self.outdim = outdim
+        self.numCenters = numCenters
 
-x1 = 0.0
-x2 = 1.0
-alpha = 0.25
+        self.centers = [
+            np.random.uniform(-1, 1, indim)
+            for i in range(numCenters)
+        ]
 
-print("Calculate net input to hidden neuron z1")
+        self.beta = 8
+        self.W = np.random.random((self.numCenters, self.outdim))
 
-zin1 = b1 + x1 * v1[0] + x2 * v2[0]
-print("zin1 =", round(zin1, 4))
+    def _basisfunc(self, c, d):
+        assert len(d) == self.indim
+        return np.exp(-self.beta * norm(c - d) ** 2)
 
-print("Calculate net input to hidden neuron z2")
+    def _calcAct(self, X):
+        G = np.zeros((X.shape[0], self.numCenters), float)
 
-zin2 = b2 + x1 * v1[1] + x2 * v2[1]
-print("zin2 =", round(zin2, 4))
+        for ci, c in enumerate(self.centers):
+            for xi, x in enumerate(X):
+                G[xi, ci] = self._basisfunc(c, x)
 
-print("\nApply activation function to calculate hidden outputs")
+        return G
 
-z1 = round(1 / (1 + math.exp(-zin1)), 4)
-z2 = round(1 / (1 + math.exp(-zin2)), 4)
+    def train(self, X, Y):
+        rnd_idx = np.random.permutation(X.shape[0])[:self.numCenters]
 
-print("z1 =", z1)
-print("z2 =", z2)
+        self.centers = [X[i, :] for i in rnd_idx]
 
-print("\nCalculate net input to output layer")
+        print("Centers:")
+        print(self.centers)
 
-yin = w[0] + z1 * w[1] + z2 * w[2]
-print("yin =", yin)
+        G = self._calcAct(X)
 
-print("\nCalculate net output")
+        print("Activation Matrix:")
+        print(G)
 
-y = 1 / (1 + math.exp(-yin))
-print("y =", y)
+        self.W = np.dot(pinv(G), Y)
 
-fyin = y * (1 - y)
-dk = (1 - y) * fyin
+    def test(self, X):
+        G = self._calcAct(X)
+        Y = np.dot(G, self.W)
 
-print("\nOutput error delta")
-print("fyin =", fyin)
-print("dk =", dk)
+        return Y
 
-dw1 = alpha * dk * z1
-dw2 = alpha * dk * z2
-dw0 = alpha * dk
 
-print("\nCalculate error portion for hidden layer")
+if __name__ == '__main__':
 
-din1 = dk * w[1]
-din2 = dk * w[2]
+    n = 100
 
-print("din1 =", din1)
-print("din2 =", din2)
+    x = np.mgrid[-1:1:complex(0, n)].reshape(n, 1)
 
-print("\nCalculate hidden layer deltas")
+    y = np.sin(3 * (x + 0.5) ** 3 - 1)
 
-fzin1 = z1 * (1 - z1)
-d1 = din1 * fzin1
+    rbf = RBF(1, 10, 1)
 
-fzin2 = z2 * (1 - z2)
-d2 = din2 * fzin2
+    rbf.train(x, y)
 
-print("fzin1 =", fzin1)
-print("fzin2 =", fzin2)
-print("d1 =", d1)
-print("d2 =", d2)
+    z = rbf.test(x)
 
-print("\nCalculate changes in input-to-hidden weights")
+    plt.figure(figsize=(12, 8))
 
-dv11 = alpha * d1 * x1
-dv21 = alpha * d1 * x2
-dv01 = alpha * d1
+    plt.plot(x, y, 'k-', label="Original Data")
 
-dv12 = alpha * d2 * x1
-dv22 = alpha * d2 * x2
-dv02 = alpha * d2
+    plt.plot(x, z, 'r-', linewidth=2, label="RBF Prediction")
 
-print("dv11 =", dv11)
-print("dv21 =", dv21)
-print("dv01 =", dv01)
-print("dv12 =", dv12)
-print("dv22 =", dv22)
-print("dv02 =", dv02)
+    plt.plot(
+        np.array(rbf.centers).flatten(),
+        np.zeros(rbf.numCenters),
+        'gs',
+        label="RBF Centers"
+    )
 
-print("\nUpdate input-to-hidden weights")
+    for c in rbf.centers:
+        center = c[0]
 
-v1[0] = v1[0] + dv11
-v1[1] = v1[1] + dv12
+        cx = np.arange(center - 0.7, center + 0.7, 0.01)
 
-v2[0] = v2[0] + dv21
-v2[1] = v2[1] + dv22
+        cy = [
+            rbf._basisfunc(np.array([cx_]), c)
+            for cx_ in cx
+        ]
 
-print("v1 =", v1)
-print("v2 =", v2)
+        plt.plot(cx, cy, '-', color='gray', linewidth=0.2)
 
-print("\nUpdate hidden-to-output weights")
+    plt.xlim(-1.2, 1.2)
 
-w[1] = w[1] + dw1
-w[2] = w[2] + dw2
-w[0] = w[0] + dw0
+    plt.xlabel("Input")
+    plt.ylabel("Output")
+    plt.title("Radial Basis Function Network")
 
-print("w =", w)
+    plt.legend()
+    plt.grid(True)
+    plt.show()
 
-print("\nUpdate biases")
 
-b1 = b1 + dv01
-b2 = b2 + dv02
-
-print("bias b1 =", b1)
-print("bias b2 =", b2)
-
-print("\nBackpropagation completed successfully.")
-
-# Description: Performs forward propagation, calculates output
-# and hidden layer errors, and updates weights and biases
-# using one iteration of the backpropagation algorithm.
+# Description: Implements an RBF neural network, trains it using
+# selected centers and pseudoinverse weights, and plots its prediction.
