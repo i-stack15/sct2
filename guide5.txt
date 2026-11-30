@@ -1,0 +1,9 @@
+05a_hopfield_network.cpp
+Install g++ compiler
+
+hop.h
+No installation required
+
+05b_radial_basis_function.py
+pip install numpy scipy matplotlib
+

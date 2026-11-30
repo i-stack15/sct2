@@ -1,0 +1,6 @@
+02a_and_not_mcculloch_pitts.py
+No installation required
+
+02b_xor_mcculloch_pitts.py
+No installation required
+

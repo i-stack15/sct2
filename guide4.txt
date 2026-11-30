@@ -1,0 +1,6 @@
+04a_back_propagation.py
+pip install numpy
+
+04b_error_back_propagation.py
+pip install numpy
+

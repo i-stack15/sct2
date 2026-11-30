@@ -1,0 +1,6 @@
+10a_simple_genetic_algorithm.py
+No installation required
+
+10b_city_fitness_genetic_algorithm.py
+pip install numpy pandas matplotlib
+

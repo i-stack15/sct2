@@ -1,0 +1,6 @@
+03a_hebb_rule.py
+pip install numpy
+
+03b_delta_rule.py
+pip install numpy
+

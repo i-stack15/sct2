@@ -1,0 +1,9 @@
+01a_linear_neural_network.py
+pip install numpy
+
+01b_net_input_calculation.py
+pip install numpy
+
+01b_problem_net_input_with_bias.py
+pip install numpy
+

@@ -1,0 +1,6 @@
+07a_line_separation.py
+pip install numpy matplotlib
+
+07b_hopfield_associative_memory.py
+pip install neurodynex3 matplotlib
+

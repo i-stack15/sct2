@@ -1,0 +1,6 @@
+09a_fuzzy_ratios.py
+pip install fuzzywuzzy python-Levenshtein
+
+09b_fuzzy_tipping_problem.py
+pip install numpy scipy matplotlib scikit-fuzzy
+

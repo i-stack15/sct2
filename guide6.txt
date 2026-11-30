@@ -1,0 +1,6 @@
+06a_self_organizing_map.py
+pip install minisom numpy matplotlib
+
+06b_adaptive_resonance_theory.py
+No code provided in manual
+
